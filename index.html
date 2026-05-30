@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Kisii County Portal | Governance, Wards & Economy</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #fef7ed;  /* warm orange-tinged background */
+      color: #1f2937;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* Blue & Orange theme */
+    .hero {
+      background: linear-gradient(135deg, #0a2540 0%, #1e3a5f 100%);
+      color: white;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      border-bottom: 5px solid #f97316;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+    .hero h1 i {
+      color: #f97316;
+      margin-right: 0.5rem;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 800px;
+      margin: 0.5rem auto 0;
+      opacity: 0.92;
+    }
+    .stats-badge {
+      display: inline-flex;
+      gap: 1.8rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 1.2rem;
+    }
+    .stats-badge span {
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(4px);
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      border-left: 2px solid #f97316;
+    }
+    .stats-badge span i {
+      color: #f97316;
+      margin-right: 6px;
+    }
+
+    /* main container */
+    .container {
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    /* tabs navigation - blue & orange accents */
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 2rem;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.85rem 1.6rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: #1e3a5f;
+      border-radius: 30px 30px 0 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn i {
+      font-size: 1.1rem;
+    }
+    .tab-btn.active {
+      background: white;
+      color: #c2410c;
+      border-bottom: 3px solid #f97316;
+      box-shadow: 0 -2px 0 #f97316;
+    }
+    .tab-btn:hover:not(.active) {
+      background: #fff0e0;
+      color: #ea580c;
+    }
+
+    /* panes */
+    .tab-pane {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+    .tab-pane.active-pane {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    /* cards / grids */
+    .grid-wards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .constituency-card {
+      background: white;
+      border-radius: 1.2rem;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border-top: 4px solid #f97316;
+    }
+    .constituency-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 30px rgba(0,0,0,0.12);
+    }
+    .constituency-header {
+      background: #1e3a5f;
+      color: white;
+      padding: 1rem 1.2rem;
+    }
+    .constituency-header h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+    }
+    .constituency-header span {
+      background: #f97316;
+      color: white;
+      border-radius: 30px;
+      padding: 0.2rem 0.8rem;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+    .wards-list {
+      padding: 1rem 1.2rem 1.2rem;
+    }
+    .wards-list ul {
+      list-style: none;
+      margin: 0;
+    }
+    .wards-list li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .wards-list li i {
+      color: #f97316;
+      width: 20px;
+      font-size: 0.85rem;
+    }
+    .wards-list li:last-child {
+      border-bottom: none;
+    }
+
+    /* info sections with blue & orange highlights */
+    .info-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      margin-bottom: 2rem;
+    }
+    .info-card {
+      background: white;
+      border-radius: 1.2rem;
+      padding: 1.5rem;
+      flex: 1 1 280px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+      border-left: 6px solid #f97316;
+      transition: all 0.2s;
+    }
+    .info-card h3 {
+      color: #c2410c;
+      border-left: 5px solid #f97316;
+      padding-left: 0.8rem;
+      margin-bottom: 1rem;
+    }
+    .contact-detail {
+      margin-top: 0.8rem;
+    }
+    .contact-detail i {
+      width: 28px;
+      color: #0f2b45;
+    }
+    .economy-list {
+      list-style: none;
+    }
+    .economy-list li {
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+    }
+    .btn-map {
+      background: #fef2e8;
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #c2410c;
+      text-decoration: none;
+      border: 1px solid #fed7aa;
+    }
+    footer {
+      background: #0a2540;
+      color: #e2e8f0;
+      text-align: center;
+      padding: 1.8rem;
+      margin-top: 2.5rem;
+      border-top: 3px solid #f97316;
+      font-size: 0.85rem;
+    }
+    @media (max-width: 700px) {
+      .tab-btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.85rem;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+    }
+    .highlight-orange {
+      color: #f97316;
+      font-weight: 600;
+    }
+    .badge-orange {
+      background: #f97316;
+      color: white;
+      border-radius: 40px;
+      padding: 0.2rem 0.8rem;
+      font-size: 0.7rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <h1><i class="fas fa-map-marked-alt"></i> Kisii County</h1>
+  <p>Land of rolling highlands, fertile volcanic soils, and vibrant Gusii heritage — the commercial heart of South-Western Kenya</p>
+  <div class="stats-badge">
+    <span><i class="fas fa-users"></i> 1.2M+ population</span>
+    <span><i class="fas fa-chalkboard-user"></i> 9 Constituencies</span>
+    <span><i class="fas fa-poll"></i> 45 Electoral Wards</span>
+    <span><i class="fas fa-mug-hot"></i> Bananas & Tea hub</span>
+  </div>
+</div>
+
+<div class="container">
+  <div class="tabs-nav">
+    <button class="tab-btn active" data-tab="wardsTab"><i class="fas fa-building"></i> Wards & Constituencies</button>
+    <button class="tab-btn" data-tab="economyTab"><i class="fas fa-tractor"></i> Economy & Agriculture</button>
+    <button class="tab-btn" data-tab="contactsTab"><i class="fas fa-address-card"></i> Governance & Contacts</button>
+  </div>
+
+  <!-- PANE 1: Wards & constituencies (JSON backend) -->
+  <div id="wardsTab" class="tab-pane active-pane">
+    <div style="margin-bottom: 1rem; background: #fff0e0; padding: 0.5rem 1rem; border-radius: 60px; display: inline-block;">
+      <i class="fas fa-database" style="color:#f97316;"></i> <strong>45 electoral wards</strong> · Data loaded from JSON structure
+    </div>
+    <div id="wardsGridContainer" class="grid-wards">
+      <div style="text-align:center; padding:2rem;"><i class="fas fa-spinner fa-pulse"></i> Loading constituency wards...</div>
+    </div>
+  </div>
+
+  <!-- PANE 2: Economy and agriculture -->
+  <div id="economyTab" class="tab-pane">
+    <div class="info-grid">
+      <div class="info-card">
+        <h3><i class="fas fa-seedling"></i> Agriculture & Agro-processing</h3>
+        <ul class="economy-list">
+          <li><i class="fas fa-leaf"></i> <strong>Cash crops:</strong> Tea, Coffee (premium Mombasa auction), Sugarcane</li>
+          <li><i class="fas fa-apple-alt"></i> <strong>Banana belt:</strong> Leading producer of bananas, maize, beans, sweet potatoes</li>
+          <li><i class="fas fa-tint"></i> <strong>Dairy & livestock:</strong> Thriving dairy cattle & poultry (eggs)</li>
+          <li><i class="fas fa-industry"></i> <strong>Value addition:</strong> Avocado processing, banana flour, fruit canning</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3><i class="fas fa-gem"></i> Soapstone & Mining</h3>
+        <ul class="economy-list">
+          <li><i class="fas fa-carving"></i> <strong>Tabaka soapstone (Tsevwe):</strong> Employs 5,000-7,000 artisans</li>
+          <li><i class="fas fa-store"></i> <strong>Products:</strong> Decorative bowls, sculptures, export to global markets</li>
+          <li><i class="fas fa-hard-hat"></i> <strong>Quarrying:</strong> Local stone & construction materials</li>
+        </ul>
+        <div style="margin-top: 1rem; background:#fff0e0; border-radius: 20px; padding: 0.6rem 1rem; border-left: 4px solid #f97316;">
+          <i class="fas fa-chart-line"></i> <strong>Informal sector (Jua Kali):</strong> Metal fabrication, furniture, boda boda transport, mitumba.
+        </div>
+      </div>
+      <div class="info-card">
+        <h3><i class="fas fa-chart-pie"></i> Commerce & Trade Hubs</h3>
+        <ul class="economy-list">
+          <li><i class="fas fa-city"></i> Kisii Town, Ogembo, Suneka — banking & retail hubs</li>
+          <li><i class="fas fa-motorcycle"></i> Boda boda provides major youth employment</li>
+          <li><i class="fas fa-truck"></i> Banana & produce transport to Nairobi / major cities</li>
+        </ul>
+        <p style="margin-top: 12px;"><i class="fas fa-chart-simple"></i> Kisii's economy thrives on smallholder farming and dynamic informal trade, making it a powerhouse in Nyanza region.</p>
+      </div>
+    </div>
+    <div style="background: white; border-radius: 1rem; padding: 1.3rem; margin-top: 0.5rem; border: 1px solid #ffe0cc;">
+      <h3><i class="fas fa-info-circle" style="color:#f97316;"></i> Geographical & Economic Highlights</h3>
+      <p>Kisii County spans approx 1,323 km² with highland equatorial climate, two rainy seasons, and <strong class="highlight-orange">exceptionally verdant, fertile volcanic soils</strong> — often described as a garden of abundance. The county capital <strong>Kisii Town</strong> leads in banking, real estate and wholesale trade. Governor H.E. Simba Arati champions agribusiness transformation and value addition. The rolling hills and permanent rivers flow into Lake Victoria, ensuring year-round agricultural productivity.</p>
+    </div>
+  </div>
+
+  <!-- PANE 3: Governance contacts (blue & orange styling) -->
+  <div id="contactsTab" class="tab-pane">
+    <div class="info-grid">
+      <div class="info-card">
+        <h3><i class="fas fa-landmark"></i> County Administration</h3>
+        <div class="contact-detail"><i class="fas fa-user-tie"></i> <strong>Governor:</strong> H.E. Paul Simba Arati</div>
+        <div class="contact-detail"><i class="fas fa-user-check"></i> <strong>County Secretary:</strong> Mr. Patrick Lumumba</div>
+        <div class="contact-detail"><i class="fas fa-phone-alt"></i> <strong>General Enquiries:</strong> +254 709 727 000</div>
+        <div class="contact-detail"><i class="fas fa-envelope"></i> <strong>Email:</strong> info@kisii.go.ke</div>
+        <div class="contact-detail"><i class="fas fa-map-pin"></i> <strong>Address:</strong> County Treasury Offices, Kisii, Kenya</div>
+        <div class="contact-detail"><i class="fas fa-globe"></i> <strong>Official Web:</strong> kisii.go.ke</div>
+      </div>
+      <div class="info-card">
+        <h3><i class="fas fa-gavel"></i> County Assembly</h3>
+        <div class="contact-detail"><i class="fas fa-microphone-alt"></i> <strong>Speaker:</strong> Hon. Kerosi Ondieki</div>
+        <div class="contact-detail"><i class="fas fa-file-signature"></i> <strong>Clerk:</strong> Mr. Jacob Onkeo</div>
+        <div class="contact-detail"><i class="fas fa-phone"></i> <strong>Phone:</strong> +254 020 8029 160</div>
+        <div class="contact-detail"><i class="fas fa-envelope"></i> <strong>Email:</strong> clerk@kisiiassembly.go.ke | info@kisiiassembly.go.ke</div>
+        <a href="#" class="btn-map" onclick="return false;"><i class="fas fa-external-link-alt"></i> County Assembly Portal</a>
+      </div>
+      <div class="info-card">
+        <h3><i class="fas fa-building"></i> Key Departmental CECs</h3>
+        <div class="contact-detail"><i class="fas fa-users"></i> <strong>Public Service & Admin:</strong> Mr. Daniel Ondabu Nyakundi</div>
+        <div class="contact-detail"><i class="fas fa-home"></i> <strong>Lands, Housing & Urban Dev:</strong> Mrs. Grace Kerubo Nyarangi</div>
+        <div class="contact-detail"><i class="fas fa-envelope-open-text"></i> lands@kisii.go.ke</div>
+        <div class="contact-detail"><i class="fas fa-balance-scale"></i> <strong>Complaints:</strong> Commission on Administrative Justice (CAJ)</div>
+        <div style="margin-top: 14px; background:#fff0e0; border-radius: 16px; padding: 0.5rem 0.8rem;">
+          <i class="fas fa-star-of-life" style="color:#f97316;"></i> County vision: Transformative governance, modern agriculture and soapstone heritage.
+        </div>
+      </div>
+    </div>
+    <div style="background: #fff0e0; border-radius: 1rem; padding: 1rem; border-left: 6px solid #f97316;">
+      <i class="fas fa-calendar-alt"></i> <strong>Kisii County Rapid Fact:</strong> Over 1.2 million residents, with a robust devolved system. The county government operates through 9 sub-counties (constituencies) and 45 electoral wards, ensuring grassroots development.
+    </div>
+  </div>
+</div>
+
+<footer>
+  <i class="fas fa-tree" style="color:#f97316;"></i> Kisii County – The heart of Gusii heritage | Data based on IEBC wards & county statistical abstract | Empowering communities
+</footer>
+
+<!-- jQuery and script (fullstack JSON backend simulation) -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script>
+  // ---------- FULL JSON BACKEND (simulated) for wards & constituencies ----------
+  // Contains all 45 wards across 9 constituencies in Kisii County
+  const kisiiCountyData = {
+    "constituencies": [
+      { "name": "Bobasi Constituency", "wards": ["Masige West", "Masige East", "Basi Central", "Nyacheki", "Bassi Bogetaorio", "Bobasi Chache", "Sameta/Mokwerero", "Bobasi/Boitangare"] },
+      { "name": "Nyaribari Chache Constituency", "wards": ["Kisii Central", "Kiogoro", "Bobaracho", "Keumbu", "Ibeno", "Birongo"] },
+      { "name": "Bomachoge Chache Constituency", "wards": ["Majoge Basi", "Boochi/Tendere", "Bosoti/Sengera"] },
+      { "name": "Bomachoge Borabu Constituency", "wards": ["Bombaba Borabu", "Boochi Borabu", "Bokimonge", "Magenche"] },
+      { "name": "Kitutu Chache North Constituency", "wards": ["Monyerero", "Sensi", "Marani", "Kegogi"] },
+      { "name": "Kitutu Chache South Constituency", "wards": ["Bogusero", "Bogeka", "Nyakoe", "Kitutu Central", "Nyatieko"] },
+      { "name": "South Mugirango Constituency", "wards": ["Bogetenga", "Borabu/Chitago", "Moticho", "Getenga", "Tabaka", "Boikang'a"] },
+      { "name": "Nyaribari Masaba Constituency", "wards": ["Ichuni", "Nyamasibi", "Masimba", "Gesusu", "Kiamokama"] },
+      { "name": "Bonchari Constituency", "wards": ["Bomariba", "Bogiakumu", "Bokeira", "Riana"] }
+    ]
+  };
+
+  // Validate total wards count = 45
+  let totalWardsCount = 0;
+  kisiiCountyData.constituencies.forEach(con => { totalWardsCount += con.wards.length; });
+  console.log(`✅ Kisii JSON Backend Loaded: ${totalWardsCount} wards across 9 constituencies.`);
+
+  // Escape HTML to prevent injection
+  function safeEscape(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  // Render wards using jQuery + JSON
+  function renderAllWards() {
+    const $container = $("#wardsGridContainer");
+    $container.empty();
+    if (!kisiiCountyData.constituencies.length) {
+      $container.html('<p class="error">Ward data unavailable</p>');
+      return;
+    }
+
+    $.each(kisiiCountyData.constituencies, function(idx, constituency) {
+      const wardArray = constituency.wards;
+      const wardCount = wardArray.length;
+      const constName = safeEscape(constituency.name);
+      
+      // Build card structure
+      const $card = $('<div class="constituency-card"></div>');
+      const $header = $(`<div class="constituency-header"><h3>${constName} <span>${wardCount} wards</span></h3></div>`);
+      const $wardsDiv = $('<div class="wards-list"><ul></ul></div>');
+      const $ul = $wardsDiv.find('ul');
+      
+      $.each(wardArray, function(i, ward) {
+        const safeWard = safeEscape(ward);
+        $ul.append(`<li><i class="fas fa-chevron-circle-right"></i> ${safeWard}</li>`);
+      });
+      
+      $card.append($header, $wardsDiv);
+      $container.append($card);
+    });
+    
+    // additional summary badge (blue & orange style)
+    if ($("#wardsSummaryBadge").length === 0) {
+      $("#wardsTab").find(".grid-wards").before(`<div id="wardsSummaryBadge" style="margin-bottom: 1rem; background: #fff0e0; display: inline-block; padding: 0.4rem 1.2rem; border-radius: 60px;"><i class="fas fa-check-circle" style="color:#f97316;"></i> <strong>${totalWardsCount} wards</strong> loaded from JSON backend | 9 sub-counties represented</div>`);
+    }
+  }
+
+  // ---------- Tab switching with jQuery DOM manipulation ----------
+  function activateTab(tabId) {
+    $(".tab-pane").removeClass("active-pane");
+    $(`#${tabId}`).addClass("active-pane");
+    $(".tab-btn").removeClass("active");
+    $(`.tab-btn[data-tab="${tabId}"]`).addClass("active");
+  }
+
+  // Document ready: render wards and attach events
+  $(document).ready(function() {
+    // Populate all wards dynamically from JSON
+    renderAllWards();
+    
+    // Tab click handlers
+    $(".tab-btn").on("click", function() {
+      const tabTarget = $(this).data("tab");
+      if (tabTarget) {
+        activateTab(tabTarget);
+      }
+    });
+    
+    // add extra interactive style for contact cards: hover effect
+    $(".info-card").hover(
+      function() { $(this).css("box-shadow", "0 12px 20px rgba(0,0,0,0.1)"); },
+      function() { $(this).css("box-shadow", "0 6px 14px rgba(0,0,0,0.05)"); }
+    );
+    
+    // final decoration: show that data is from live JSON (backend simulation)
+    console.log("Kisii County Fullstack ready | Theme: Blue & Orange | JSON ward backend + jQuery");
+  });
+</script>
+</body>
+</html>
